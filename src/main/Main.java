@@ -1,6 +1,7 @@
 package main;
 
 import java.time.YearMonth;
+import java.util.List;
 import java.util.Scanner;
 
 import constant.MenuConst;
@@ -24,6 +25,9 @@ public class Main {
 			case "1":
 				create(inputUtil, service);
 				break;
+			case "2":
+				read(service);
+				break;
 			case "0":
 				running = false;
 				System.out.println("終了します。");
@@ -45,5 +49,18 @@ public class Main {
 
 		Allowance allowance = service.addAllowance(yearMonth, childName, amount, memo);
 		System.out.println("登録しました -> " + allowance);
+	}
+
+	// ---- Read ----
+	private static void read(AllowanceService service) {
+		List<Allowance> allowances = service.showAllowances();
+		if (allowances.isEmpty()) {
+			System.out.println("まだ記録がありません。");
+			return;
+		}
+		System.out.println("--- 一覧 ---");
+		for (Allowance a : allowances) {
+			System.out.println(a);
+		}
 	}
 }

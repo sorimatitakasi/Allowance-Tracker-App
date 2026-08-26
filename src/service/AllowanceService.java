@@ -21,4 +21,9 @@ public class AllowanceService {
 		nextId++;
 		return allowance;
 	}
+
+	/** Read: 全件取得 */
+	public List<Allowance> showAllowances() {
+		return allowances;
+	}
 }
