@@ -1,27 +1,49 @@
 package main;
 
+import java.time.YearMonth;
 import java.util.Scanner;
 
 import constant.MenuConst;
+import model.Allowance;
+import service.AllowanceService;
+import util.InputUtil;
 
 public class Main {
 	public static void main(String[] args) {
 		Scanner scanner = new Scanner(System.in);
-		boolean running = true;
+		InputUtil inputUtil = new InputUtil(scanner);
+		AllowanceService service = new AllowanceService();
 
+		boolean running = true;
 		while (running) {
 			System.out.println(MenuConst.TITLE);
 			System.out.print(MenuConst.MENU);
 			String choice = scanner.nextLine();
 
-			if (choice.equals(MenuConst.EXIT)) {
+			switch (choice) {
+			case "1":
+				create(inputUtil, service);
+				break;
+			case "0":
 				running = false;
 				System.out.println("終了します。");
-			} else {
+				break;
+			default:
 				System.out.println("選択されたのは: " + choice + "（まだ機能は未実装です）");
 			}
 			System.out.println();
 		}
 		scanner.close();
+	}
+
+	// ---- Create ----
+	private static void create(InputUtil inputUtil, AllowanceService service) {
+		YearMonth yearMonth = inputUtil.readYearMonth("年月（例: 2026-08）：");
+		String childName = inputUtil.readLine("子供の名前：");
+		int amount = inputUtil.readInt("金額：");
+		String memo = inputUtil.readLine("メモ（なければ空でEnter）：");
+
+		Allowance allowance = service.addAllowance(yearMonth, childName, amount, memo);
+		System.out.println("登録しました -> " + allowance);
 	}
 }
