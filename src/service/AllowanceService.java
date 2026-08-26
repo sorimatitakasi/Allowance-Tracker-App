@@ -49,4 +49,14 @@ public class AllowanceService {
 		allowance.setMemo(memo);
 		return true;
 	}
+
+	/** Delete: IDを指定して削除する。成功したらtrue */
+	public boolean deleteAllowance(int id) {
+		Allowance allowance = findById(id);
+		if (allowance == null) {
+			return false;
+		}
+		allowances.remove(allowance);
+		return true;
+	}
 }

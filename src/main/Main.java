@@ -31,6 +31,9 @@ public class Main {
 			case "3":
 				update(inputUtil, service);
 				break;
+			case "4":
+				delete(inputUtil, service);
+				break;
 			case "0":
 				running = false;
 				System.out.println("終了します。");
@@ -84,5 +87,12 @@ public class Main {
 
 		boolean success = service.updateAllowance(id, yearMonth, childName, amount, memo);
 		System.out.println(success ? "更新しました。" : "更新に失敗しました。");
+	}
+
+	// ---- Delete ----
+	private static void delete(InputUtil inputUtil, AllowanceService service) {
+		int id = inputUtil.readInt("削除したいID：");
+		boolean success = service.deleteAllowance(id);
+		System.out.println(success ? "削除しました。" : "※ そのIDのデータは見つかりませんでした。");
 	}
 }
