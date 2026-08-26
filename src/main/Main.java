@@ -28,6 +28,9 @@ public class Main {
 			case "2":
 				read(service);
 				break;
+			case "3":
+				update(inputUtil, service);
+				break;
 			case "0":
 				running = false;
 				System.out.println("終了します。");
@@ -62,5 +65,24 @@ public class Main {
 		for (Allowance a : allowances) {
 			System.out.println(a);
 		}
+	}
+
+	// ---- Update ----
+	private static void update(InputUtil inputUtil, AllowanceService service) {
+		int id = inputUtil.readInt("更新したいID：");
+		Allowance existing = service.findById(id);
+		if (existing == null) {
+			System.out.println("※ そのIDのデータは見つかりませんでした。");
+			return;
+		}
+		System.out.println("現在の内容: " + existing);
+
+		YearMonth yearMonth = inputUtil.readYearMonth("新しい年月（例: 2026-08）：");
+		String childName = inputUtil.readLine("新しい子供の名前：");
+		int amount = inputUtil.readInt("新しい金額：");
+		String memo = inputUtil.readLine("新しいメモ：");
+
+		boolean success = service.updateAllowance(id, yearMonth, childName, amount, memo);
+		System.out.println(success ? "更新しました。" : "更新に失敗しました。");
 	}
 }

@@ -26,4 +26,27 @@ public class AllowanceService {
 	public List<Allowance> showAllowances() {
 		return allowances;
 	}
+
+	/** IDで1件検索（Update/Deleteの内部で使用） */
+	public Allowance findById(int id) {
+		for (Allowance a : allowances) {
+			if (a.getId() == id) {
+				return a;
+			}
+		}
+		return null; // 見つからなかった場合
+	}
+
+	/** Update: IDを指定して内容を更新する。成功したらtrue */
+	public boolean updateAllowance(int id, YearMonth yearMonth, String childName, int amount, String memo) {
+		Allowance allowance = findById(id);
+		if (allowance == null) {
+			return false;
+		}
+		allowance.setYearMonth(yearMonth);
+		allowance.setChildName(childName);
+		allowance.setAmount(amount);
+		allowance.setMemo(memo);
+		return true;
+	}
 }
